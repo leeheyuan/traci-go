@@ -2,6 +2,7 @@ package api
 
 import (
 	"traci-go/client"
+	"traci-go/helpers"
 	"traci-go/types"
 )
 
@@ -13,11 +14,9 @@ func (s *SimulationAPI) Step() error {
 
 	cmd := types.TraCICommand{
 		Identifier: client.CMD_SIMSTEP, // 举例：CMD_GETVERSION
-		Contents:   nil,
+		Contents:   helpers.GetTraCIBytesFromDouble(0),
 	}
 	msg := types.GetMessagesBytes([]types.TraCICommand{cmd})
-	//cmd := client.BuildCommand(client.CMD_SIMSTEP, nil)
-	//pkt := client.BuildMessage(cmd)
 	if _, err := s.Client.Conn.Write(msg); err != nil {
 		return err
 	}
