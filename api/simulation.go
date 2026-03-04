@@ -13,7 +13,7 @@ type SimulationAPI struct {
 func (s *SimulationAPI) Step() error {
 
 	cmd := types.TraCICommand{
-		Identifier: client.CMD_SIMSTEP, // 举例：CMD_GETVERSION
+		Identifier: client.CMD_SIMSTEP,
 		Contents:   helpers.GetTraCIBytesFromDouble(0),
 	}
 	msg := types.GetMessagesBytes([]types.TraCICommand{cmd})
@@ -21,5 +21,30 @@ func (s *SimulationAPI) Step() error {
 		return err
 	}
 	_, err := s.Client.ReadResponse()
+	return err
+}
+
+func (s *SimulationAPI) StepVehicleAndLight() error {
+	cmd := types.TraCICommand{
+		Identifier: client.CMD_SIMSTEP,
+		Contents:   helpers.GetTraCIBytesFromDouble(0),
+	}
+
+	cmd1 := types.TraCICommand{
+		Identifier: client.CMD_GET_SIM_VARIABLE,
+		Contents:   helpers.GetTraCIBytesFromDouble(0),
+	}
+
+	msg := types.GetMessagesBytes([]types.TraCICommand{cmd, cmd1})
+	if _, err := s.Client.Conn.Write(msg); err != nil {
+		return err
+	}
+	datas, err := s.Client.ReadResponse()
+	for _, v := range datas {
+		if v.Identifier == client.CMD_GET_SIM_VARIABLE {
+
+		}
+
+	}
 	return err
 }

@@ -24,7 +24,7 @@ func main() {
 	sim := api.SimulationAPI{Client: c}
 
 	for i := 0; i < 3; i++ {
-		sim.Step()
+		sim.StepVehicleAndLight()
 		fmt.Println("simulation step", i)
 		time.Sleep(300 * time.Millisecond)
 	}
